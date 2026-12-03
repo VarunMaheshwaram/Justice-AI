@@ -90,8 +90,16 @@ export const CaseTimelinePage: React.FC = () => {
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!formCaseId || !cases.some((item) => item.id === formCaseId)) {
+      toast.error('Select a valid case for this timeline event.');
+      return;
+    }
     if (!formTitle.trim() || !formDate) {
       toast.error('Please enter both a date and an event title.');
+      return;
+    }
+    if (formDate > new Date().toISOString().slice(0, 10)) {
+      toast.error('Use a date that has already occurred. Future dates are not timeline events.');
       return;
     }
     if (editingEvent) {
@@ -122,6 +130,9 @@ export const CaseTimelinePage: React.FC = () => {
 
   return (
     <div className="space-y-6">
+      <p className="text-xs text-[#697586] tabular-nums" aria-live="polite">
+        Showing {filteredEvents.length} of {timelineEvents.length} timeline events
+      </p>
       <PageHeader
         meta="Chronology Workspace · Fictional Demonstration Data"
         title="Case Timeline"
@@ -278,6 +289,7 @@ export const CaseTimelinePage: React.FC = () => {
                 id="tl-case"
                 value={formCaseId}
                 onChange={(e) => setFormCaseId(e.target.value)}
+                required
               >
                 {cases.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -292,6 +304,7 @@ export const CaseTimelinePage: React.FC = () => {
                 <Input
                   id="tl-date"
                   type="date"
+                  max={new Date().toISOString().slice(0, 10)}
                   value={formDate}
                   onChange={(e) => setFormDate(e.target.value)}
                 />
@@ -319,6 +332,8 @@ export const CaseTimelinePage: React.FC = () => {
                 id="tl-title"
                 value={formTitle}
                 onChange={(e) => setFormTitle(e.target.value)}
+                required
+                maxLength={120}
                 placeholder="e.g., Written Statement Filed by Opposite Party"
               />
             </div>
