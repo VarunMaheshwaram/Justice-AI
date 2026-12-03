@@ -43,8 +43,8 @@ export const ClientDashboardPage: React.FC = () => {
         }
       />
 
-      {/* 4 Statistics */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Case management overview statistics */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <StatCard
           label="Total Cases"
           value={cases.length}
