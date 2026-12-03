@@ -83,6 +83,11 @@ export const MyCasesPage: React.FC = () => {
         }
       />
 
+      <p className="text-xs text-[#697586] tabular-nums" aria-live="polite">
+        Showing {filteredCases.length} of {cases.length} case records
+        {statusFilter !== 'All' ? ` · ${statusFilter}` : ''}
+      </p>
+
       {/* Search, Filters, Sorting, View Switcher */}
       <div className="rounded-lg border border-[#E5E9EF] bg-white p-4 grid grid-cols-1 gap-3 md:grid-cols-12 items-center">
         <div className="md:col-span-4 relative">
@@ -114,6 +119,7 @@ export const MyCasesPage: React.FC = () => {
             <option value="Active">Active</option>
             <option value="In Review">In Review</option>
             <option value="Pending Hearing">Pending Hearing</option>
+            <option value="Closed">Closed</option>
             <option value="Archived">Archived</option>
           </Select>
         </div>
