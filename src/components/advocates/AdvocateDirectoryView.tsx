@@ -243,6 +243,20 @@ export const AdvocateDirectoryView: React.FC<AdvocateDirectoryViewProps> = ({
 
                   <div className="space-y-1.5 text-xs">
                     <p className="font-medium text-[#14243A]">{adv.specializations.join(' · ')}</p>
+                    <a
+                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                        [adv.officeAddress, adv.locality, adv.city, adv.state, 'India']
+                          .filter(Boolean)
+                          .join(', ')
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-medium text-[#14243A] hover:text-[#D9874D] hover:underline"
+                      aria-label={`View ${adv.name}'s office location on Google Maps`}
+                    >
+                      <MapPin className="h-3.5 w-3.5" />
+                      View office on map
+                    </a>
                     <p className="text-[#697586] tabular-nums">
                       {adv.experienceYears} years experience · {adv.languages.join(', ')}
                     </p>
