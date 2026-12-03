@@ -24,6 +24,8 @@ export const ClientDashboardPage: React.FC = () => {
 
   const firstName = user?.name?.split(' ')[0] || 'Varun';
   const clientActivities = notifications.filter((n) => n.role === 'client').slice(0, 5);
+  const activeCases = cases.filter((item) => item.status !== 'Archived' && item.status !== 'Closed');
+  const upcomingHearings = cases.filter((item) => item.status === 'Pending Hearing').length;
 
   return (
     <div className="space-y-6">
@@ -46,7 +48,7 @@ export const ClientDashboardPage: React.FC = () => {
         <StatCard
           label="Total Cases"
           value={cases.length}
-          detail={`${cases.filter((c) => c.status !== 'Archived').length} active matters`}
+          detail={`${activeCases.length} active matters`}
         />
         <StatCard
           label="Documents Uploaded"
@@ -57,6 +59,11 @@ export const ClientDashboardPage: React.FC = () => {
           label="Analyses Completed"
           value={analysisReports.length}
           detail="Demonstration reports ready"
+        />
+        <StatCard
+          label="Upcoming Hearings"
+          value={upcomingHearings}
+          detail="Cases marked pending hearing"
         />
         <StatCard
           label="Saved Advocates"
@@ -108,7 +115,13 @@ export const ClientDashboardPage: React.FC = () => {
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
-        <div className="overflow-x-auto">
+        {cases.length === 0 ? (
+          <div className="p-8 text-center space-y-2">
+            <p className="text-sm font-medium text-[#14243A]">No cases yet</p>
+            <p className="text-xs text-[#697586]">Create a case workspace to start tracking your legal matters.</p>
+            <Button asChild size="sm"><Link to="/client/cases/new">Create your first case</Link></Button>
+          </div>
+        ) : <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-[#E5E9EF] bg-[#F7F8FA] text-xs font-medium text-[#697586]">
@@ -152,7 +165,7 @@ export const ClientDashboardPage: React.FC = () => {
               ))}
             </tbody>
           </table>
-        </div>
+        </div>}
       </section>
 
       {/* Recent Analysis & Recent Activity */}
