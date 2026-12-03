@@ -16,9 +16,10 @@ import { PageHeader } from '../../components/common/PageHeader';
 import { StatusText } from '../../components/common/StatCard';
 import { ReportPreviewModal } from '../../components/common/ReportPreviewModal';
 import { Button } from '../../components/ui/button';
-import { Input, Textarea } from '../../components/ui/input';
+import { Input, Select, Textarea } from '../../components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../components/ui/tabs';
 import { formatDate, formatFileSize, formatINR } from '../../utils/formatters';
+import { CaseStatus } from '../../types';
 
 export const CaseDetailsPage: React.FC = () => {
   const { caseId } = useParams();
@@ -31,6 +32,7 @@ export const CaseDetailsPage: React.FC = () => {
     advocates,
     archiveCase,
     deleteCase,
+    updateCase,
     addCaseNote,
     deleteCaseNote,
     runDemoAnalysis,
@@ -168,9 +170,23 @@ export const CaseDetailsPage: React.FC = () => {
               <h2 className="text-base font-semibold text-[#14243A] border-b border-[#E5E9EF] pb-3">
                 Case Metadata
               </h2>
-              <div className="flex justify-between gap-4">
-                <span className="text-[#697586]">Status</span>
-                <StatusText status={legalCase.status} />
+              <div className="flex items-center justify-between gap-4">
+                <label htmlFor="case-status" className="text-[#697586]">Status</label>
+                <Select
+                  id="case-status"
+                  value={legalCase.status}
+                  onChange={(event) => {
+                    updateCase(legalCase.id, { status: event.target.value as CaseStatus });
+                    toast.success('Case status updated.');
+                  }}
+                  className="max-w-[190px]"
+                >
+                  <option value="Active">Active</option>
+                  <option value="In Review">In Review</option>
+                  <option value="Pending Hearing">Pending Hearing</option>
+                  <option value="Closed">Closed</option>
+                  <option value="Archived">Archived</option>
+                </Select>
               </div>
               <div className="flex justify-between gap-4">
                 <span className="text-[#697586]">Your Role</span>
